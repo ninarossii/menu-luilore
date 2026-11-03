@@ -25,7 +25,7 @@
 
     <!-- Login desktop -->
       <div class="header-actions">
-        <button class="login-button menu-descrizione " type="button">
+        <button class="login-button menu-descrizione " type="button" routerLink="/">
           LOGIN
         </button>
       </div>
@@ -73,7 +73,7 @@
       <a href="#cucina" (click)="menuAperto = false">LA NOSTRA CUCINA</a>
       <a href="#recensioni" (click)="scrollToSection($event, 'recensioni')">RECENSIONI</a>
       <a href="#contatti" (click)="scrollToSection($event, 'contatti')">CONTATTI</a>
-      <button type="button" class="mobile-login" (click)="menuAperto = false">
+      <button type="button" class="mobile-login" routerLink="/" (click)="menuAperto = false">
         Login
       </button>
 
