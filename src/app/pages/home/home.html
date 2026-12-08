@@ -25,7 +25,7 @@
 
     <!-- Login desktop -->
       <div class="header-actions">
-        <button class="login-button menu-descrizione " type="button">
+        <button class="login-button menu-descrizione " type="button" routerLink="/login">
           LOGIN
         </button>
       </div>
@@ -73,7 +73,7 @@
       <a href="#cucina" (click)="menuAperto = false">LA NOSTRA CUCINA</a>
       <a href="#recensioni" (click)="scrollToSection($event, 'recensioni')">RECENSIONI</a>
       <a href="#contatti" (click)="scrollToSection($event, 'contatti')">CONTATTI</a>
-      <button type="button" class="mobile-login" (click)="menuAperto = false">
+      <button type="button" class="mobile-login" routerLink="/login" (click)="menuAperto = false">
         Login
       </button>
 
@@ -360,20 +360,21 @@
 
 <section class="reviews-section">
 
-  <div class="reviews-slider">
-
-    <button
-      class="review-arrow"
-      type="button"
-      aria-label="Recensioni precedenti"
-      (click)="prevReview()">
-      &#10094;
-    </button>
-
+  <div
+    class="reviews-slider"
+    #reviewsViewport
+    [class.dragging]="isDraggingReviews"
+    role="region"
+    aria-label="Recensioni dei clienti"
+    (pointerdown)="startReviewDrag($event)"
+    (pointermove)="moveReviewDrag($event)"
+    (pointerup)="endReviewDrag()"
+    (pointercancel)="cancelReviewDrag()"
+    (lostpointercapture)="cancelReviewDrag()">
     <div class="reviews-track">
       <article
         class="review-card"
-        *ngFor="let review of visibleReviews">
+        *ngFor="let review of reviews">
 
         <div class="review-stars" aria-label="5 stelle">
           ★★★★★
@@ -394,25 +395,6 @@
 
       </article>
     </div>
-
-    <button
-      class="review-arrow"
-      type="button"
-      aria-label="Recensioni successive"
-      (click)="nextReview()">
-      &#10095;
-    </button>
-
-  </div>
-
-  <div class="reviews-dots">
-    <button
-      *ngFor="let review of reviews; let i = index"
-      type="button"
-      [class.active]="i === currentReview"
-      [attr.aria-label]="'Vai alla recensione ' + (i + 1)"
-      (click)="goToReview(i)">
-    </button>
   </div>
 
 </section>
@@ -505,6 +487,12 @@
       <a href="#cucina">La nostra cucina</a>
       <a href="https://www.google.it/maps/place/Luilor%C3%A9+GASTRONOMIA/@40.0750311,15.6242564,17z/data=!3m2!4b1!5s0x133ed0428b3cc475:0x858bf1335567b462!4m6!3m5!1s0x133ed13ab40e0221:0xd6eac4b8036515e6!8m2!3d40.0750311!4d15.6268313!16s%2Fg%2F11s243xk_1?entry=ttu&g_ep=EgoyMDI2MTAxOC4wIKXMDSoASAFQAw%3D%3D">Recensioni</a>
       <a href="https://www.google.it/maps/place/Luilor%C3%A9+GASTRONOMIA/@40.0750311,15.6242564,17z/data=!3m2!4b1!5s0x133ed0428b3cc475:0x858bf1335567b462!4m6!3m5!1s0x133ed13ab40e0221:0xd6eac4b8036515e6!8m2!3d40.0750311!4d15.6268313!16s%2Fg%2F11s243xk_1?entry=ttu&g_ep=EgoyMDI2MTAxOC4wIKXMDSoASAFQAw%3D%3D">Contatti</a>
+    </div>
+
+    <div class="footer-links">
+      <h3>Informazioni legali</h3>
+      <a href="#termini">Cookie Policy</a>
+      <a href="#privacy">Privacy Policy</a>
     </div>
 
     <!-- Contatti -->

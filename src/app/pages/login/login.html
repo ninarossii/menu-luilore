@@ -1,0 +1,29 @@
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <img class="login-logo" src="immagini/logo.png" alt="Luiloré">
+
+    <h1 id="login-title">Bentornato Antonello!</h1>
+
+    <form (submit)="$event.preventDefault()">
+      <label for="username">Username</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        placeholder="Inserisci il tuo username"
+        required>
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Inserisci la password"
+        required>
+
+      <button type="submit">Login</button>
+    </form>
+  </section>
+</main>
