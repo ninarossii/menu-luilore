@@ -44,7 +44,7 @@ export class MenuPreviewComponent implements OnInit {
   backgrounds = [
     
     
-    'immagini/autunnale.png'
+    'immagini/invernale.png'
     
   ];
 
